@@ -1,3 +1,23 @@
+# Descripcion
+
+## Correr en dev
+ 1. Clonar el repositorio
+ 2. instalar las dependencias  -> npm install
+ 3. correr el proyecto -> npm run dev or srart
+
+
+## genear la abse de datos inicializabdo con prisma
+ 1. instalacion de prisma -> npx install prisma --save-dev
+ 2. instalacion de prisma con el motor de base de datos
+    que vamos a trabajar  -> npx prisma init --datasource-provider mysql
+
+ 3. migracion de prisma   -> npx prisma migrate dev --name ''
+
+## Pasos para agregar prisma a mi proyecto
+  1. instalcion de prisma a mi proyecto  -> npx install prisma --save-dev
+  2. instalacion de primsa con que motor de base de datos
+     vamos a trabajar                                     ->  npx prisma init datasource-provider-mssql
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
