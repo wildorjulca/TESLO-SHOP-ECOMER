@@ -4,6 +4,7 @@ import prisma from '../lib/prisma'
 async function main() {
     // Limpia todas las tablas relacionadas
     await Promise.all([
+        prisma.user.deleteMany(),
         prisma.productImage.deleteMany(),
         prisma.productSize.deleteMany(),
         prisma.productTag.deleteMany(),
@@ -12,7 +13,11 @@ async function main() {
    
     ])
 
-    const { categories, products } = initialData
+    const { categories, products , users} = initialData
+
+    await prisma.user.createMany({
+        data : users
+    })
 
     // Crear categorías
     const categoriesData = categories.map(name => ({ name }))
@@ -26,6 +31,7 @@ async function main() {
         acc[item.name] = item.id
         return acc
     }, {} as Record<string, string>)
+
 
     // Insertar productos
     for (const product of products) {

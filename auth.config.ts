@@ -1,6 +1,8 @@
 // import type { NextAuthConfig } from 'next-auth';
 
-import NextAuth, {type  NextAuthConfig } from "next-auth";
+import prisma from "@/lib/prisma";
+import bcrypt from "bcryptjs";
+import NextAuth, { type NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import z from "zod";
 
@@ -15,15 +17,23 @@ export const authConfig = {
         Credentials({
             async authorize(credentials) {
                 const parsedCredentials = z
-                    .object({ email: z.string().email(), password: z.string().min(6) })
+                    .object({ email: z.string().email(), password: z.string().min(5) })
                     .safeParse(credentials);
 
                 if (!parsedCredentials.success) return null
 
-                const { email, password} = parsedCredentials.data
+                const { email, password } = parsedCredentials.data
 
-                console.log({ email,password})
-                return null
+                const user = await prisma.user.findUnique({ where: { email: email.trim().toLowerCase() } })
+
+                if (!user) return null
+
+
+                if (!bcrypt.compareSync(password, user.password)) return null
+
+                const { password: _, ...rest } = user
+
+                return rest
 
 
             },
@@ -32,6 +42,6 @@ export const authConfig = {
 } satisfies NextAuthConfig;
 
 
-export const { signIn, signOut, auth} = NextAuth( authConfig)
+export const { signIn, signOut, auth , handlers} = NextAuth(authConfig)
 
 

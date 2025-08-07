@@ -36,12 +36,12 @@ model Category {
 }
 
 model Product {
-  id          String   @id @default(uuid())
+  id          String @id @default(uuid())
   title       String
   description String
   inStock     Int
-  price       Float    @default(0)
-  slug        String   @unique
+  price       Float  @default(0)
+  slug        String @unique
   gender      Gender
 
   // Relaciones
@@ -65,34 +65,37 @@ model ProductImage {
   product   Product @relation(fields: [productId], references: [id])
   productId String
 }
+
 model ProductSize {
-  id        String   @id @default(uuid())
+  id        String  @id @default(uuid())
   size      Size
-  product   Product  @relation(fields: [productId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
   productId String
 }
 
 model ProductTag {
-  id        String   @id @default(uuid())
+  id        String  @id @default(uuid())
   tag       String
-  product   Product  @relation(fields: [productId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
   productId String
 }
 
-// model User {
-//   id            String    @id @default(uuid())
-//   name          String
-//   email         String    @unique
-//   emailVerified DateTime?
-//   password      String
-//   role          Role      @default(user)
-//   image         String?
 
-//   address UserAddress?
 
-//   // Relaciones
-//   Order Order[]
-// }
+model User {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  emailVerified DateTime?
+  password      String
+  role          Role      @default(user)
+  image         String?
+
+  // address UserAddress?
+
+  // Relaciones
+  // Order Order[]
+}
 
 // model Country {
 //   id   String @id
